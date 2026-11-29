@@ -1,8 +1,8 @@
-# Prompt usado para gerar o Painel B3
+# Prompts usados para gerar o Painel B3
 
-Este projeto foi criado com ajuda de uma IA (Claude, da Anthropic). Abaixo estão os prompts usados, na ordem.
+Este projeto foi criado com ajuda de uma IA (Claude, da Anthropic). Abaixo estão os prompts, na ordem em que foram usados.
 
-## Prompt inicial
+## 1. Prompt inicial
 
 > Você é um gestor financeiro.
 > Você vai realizar a verificação da bolsa de valores brasileira.
@@ -17,12 +17,23 @@ Este projeto foi criado com ajuda de uma IA (Claude, da Anthropic). Abaixo estã
 > O usuário vai poder escolher se prefere o site modo dark ou não.
 > Algo bem didático.
 
-## Ajustes pedidos depois
+## 2. Ajustes pedidos depois
 
-1. **Gráfico do dólar:** ao passar o mouse sobre a linha, mostrar o valor em outros períodos (dias da semana).
-2. **Atualização:** os dados passam a ser atualizados a cada 30 minutos.
+1. **Gráfico do dólar:** ao passar o mouse sobre a linha, mostrar o valor em outros períodos.
+2. **Atualização:** os dados são atualizados a cada 30 minutos.
+3. **Dados reais:** usar a API do Banco Central (dólar PTAX) e uma API de cotações (brapi.dev) para as ações.
+4. **Automação no Git:** o GitHub Actions busca os dados e salva em `dados.json`, que o site lê.
+5. **Relatório com IA:** o relatório "o que acompanhar" passa a ser escrito por uma IA (Claude) a cada atualização, sem recomendar compra ou venda.
+
+## 3. Prompt usado dentro da automação (relatório por IA)
+
+O script `scripts/atualizar.py` envia à IA, a cada atualização:
+
+- **Instrução de sistema:** analista financeiro didático, em português do Brasil, para iniciantes. Nunca recomendar comprar ou vender e não inventar notícias nem dados.
+- **Pedido:** relatório curto (até 130 palavras) com 4 linhas: destaque do dia, o que acompanhar nas melhores do ano, o que acompanhar nas piores do ano e uma nota sobre o dólar.
+- **Dados enviados:** preço, variação do dia e variação do ano de cada ação, mais a variação semanal do dólar.
 
 ## Observações
 
-- Os valores exibidos são **simulados** (demonstração didática). Para dados reais, é preciso integrar uma API de cotações (por exemplo, brapi.dev ou a API do Banco Central).
-- O conteúdo do painel é educativo e **não é recomendação de investimento**.
+- Conteúdo educativo, **não é recomendação de investimento**.
+- Chaves de API ficam nos *Secrets* do GitHub, nunca no código.

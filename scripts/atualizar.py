@@ -67,5 +67,56 @@ def resumo(ac, usd):
 def relatorio_regras(ac):
     dia = sorted(ac, key=lambda a: a["p"] / a["o"])
     ano = sorted(ac, key=lambda a: a["ytd"])
-    return (f"- Maior alta do dia: {dia[-1]['t']}. Maior baixa do dia: {dia[0]['t']}.\n"
-            f"- Melhor do ano: {ano[-1]['t']} ({ano[-1]['ytd']:+.1f}%). Pior do ano: {ano[0]['t']}
+    melhor, pior = ano[-1], ano[0]
+    linhas = []
+    linhas.append("- Maior alta do dia: " + dia[-1]["t"] + ". Maior baixa do dia: " + dia[0]["t"] + ".")
+    linhas.append("- Melhor do ano: " + melhor["t"] + " (" + format(melhor["ytd"], "+.1f") + "%).")
+    linhas.append("- Pior do ano: " + pior["t"] + " (" + format(pior["ytd"], "+.1f") + "%).")
+    linhas.append("- Entenda o motivo de cada movimento antes de tirar conclusões. Conteúdo educativo, não é recomendação de investimento.")
+    return "\n".join(linhas)
+
+
+def relatorio_ia(ac, usd, chave):
+    sistema = ("Você é um analista financeiro didático. Escreva em português do Brasil, para iniciantes. "
+               "Nunca recomende comprar ou vender. Não invente notícias nem dados além dos fornecidos.")
+    pedido = ("Com estes dados, escreva um relatório curto (até 130 palavras) com 4 linhas, "
+              "cada uma começando com '- ': o que mais se destacou hoje, o que acompanhar nas melhores do ano, "
+              "o que acompanhar nas piores do ano, e uma nota sobre o dólar. Texto puro, sem markdown.\n\n" + resumo(ac, usd))
+    corpo = json.dumps({"model": "claude-sonnet-5-5", "max_tokens": 500, "system": sistema,
+                        "messages": [{"role": "user", "content": pedido}]}).encode()
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=corpo, headers={
+        "x-api-key": chave, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)["content"][0]["text"].strip()
+
+
+def main():
+    try:
+        usd = dolar()
+    except Exception as e:
+        print("Dólar falhou, tentando usar o último valor salvo:", e)
+        try:
+            with open("dados.json", encoding="utf-8") as f:
+                usd = json.load(f)["usd"]
+        except Exception:
+            raise SystemExit("Sem dados do dólar.")
+    ac = acoes(os.environ.get("BRAPI_TOKEN", ""))
+    if len(ac) < 5:
+        raise SystemExit("Poucas ações recebidas; mantendo os dados antigos.")
+    fonte, texto = "regras", None
+    chave = os.environ.get("ANTHROPIC_API_KEY")
+    if chave:
+        try:
+            texto, fonte = relatorio_ia(ac, usd, chave), "ia"
+        except Exception as e:
+            print("IA falhou, usando regras:", e)
+    texto = texto or relatorio_regras(ac)
+    dados = {"atualizado": dt.datetime.now(dt.timezone.utc).isoformat(), "usd": usd,
+             "acoes": ac, "relatorio": texto, "fonte_relatorio": fonte}
+    with open("dados.json", "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=1)
+    print("dados.json atualizado. Relatório por:", fonte)
+
+
+if __name__ == "__main__":
+    main()

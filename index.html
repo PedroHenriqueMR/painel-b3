@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel B3 – Bolsa, Dólar e Cripto</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#1b2433;--muted:#667085;--up:#0a8f4e;--down:#d92d20;--line:#e3e8ef;--accent:#2563eb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e131b;--card:#171e29;--text:#e8edf5;--muted:#93a0b4;--up:#3ddc84;--down:#ff6b5e;--line:#273142;--accent:#6ea0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e131b;--card:#171e29;--text:#e8edf5;--muted:#93a0b4;--up:#3ddc84;--down:#ff6b5e;--line:#273142;--accent:#6ea0ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1100px;margin:auto}
+h1{font-size:1.3rem;margin:0}h2{font-size:1.05rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.85rem}
+button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+main{max-width:1100px;margin:auto;padding:0 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tip{background:color-mix(in srgb,var(--accent) 10%,transparent);border-left:4px solid var(--accent);border-radius:8px;padding:8px 12px;font-size:.85rem;margin:8px 0}
+.up{color:var(--up)}.down{color:var(--down)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600;font-size:.8rem}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:600;font-size:.85rem}
+.big{font-size:1.8rem;font-weight:700}
+svg{width:100%;height:auto;display:block}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:.8rem;margin-top:6px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.flash{animation:f .9s}@keyframes f{from{background:color-mix(in srgb,var(--accent) 25%,transparent)}}
+ul{margin:6px 0;padding-left:20px}
+#loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s}
+#loader.off{opacity:0;pointer-events:none}
+.coin{width:120px;height:120px;perspective:600px}
+.coin svg{width:100%;height:100%;animation:flip 1.2s linear infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+@keyframes flip{to{transform:rotateY(360deg)}}
+.lbar{width:220px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5b301,#ffd95a);animation:fill 2s linear forwards}
+@keyframes fill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.coin svg{animation-duration:3s}}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:.6rem;font-weight:700;margin-right:8px;vertical-align:middle;object-fit:contain;flex:none;overflow:hidden}
+img.ic{background:#fff;border:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button.act{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ld{position:fixed;inset:0;z-index:9998;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;pointer-events:none;transition:opacity .25s}
+.ld.on{opacity:1;pointer-events:all}
+.wal{width:150px;height:150px}.wal svg{width:100%;height:100%;overflow:visible}
+.wal g{transform-box:fill-box;transform-origin:center}
+.cn{animation:drop .8s ease-in 2 both}
+@keyframes drop{0%{transform:translateY(-60px) scaleX(1);opacity:0}15%{opacity:1}30%{transform:translateY(-30px) scaleX(.15)}50%{transform:translateY(0) scaleX(1)}70%{transform:translateY(25px) scaleX(.2)}85%{transform:translateY(40px) scaleX(.8);opacity:1}100%{transform:translateY(48px) scaleX(.6);opacity:0}}
+.wb{animation:gulp .8s ease-in-out 2}
+@keyframes gulp{0%,70%{transform:scale(1)}85%{transform:scale(1.08,.94)}100%{transform:scale(1)}}
+.bolt{width:110px;height:130px;animation:zap .4s ease-in-out infinite alternate}
+@keyframes zap{from{transform:scale(.92);filter:drop-shadow(0 0 6px #facc15)}to{transform:scale(1.08) rotate(-4deg);filter:drop-shadow(0 0 22px #fde047)}}
+select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit}
+.vw{display:grid;gap:16px}[hidden]{display:none!important}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.75rem;font-weight:600;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+.jcp{background:color-mix(in srgb,#d97706 18%,transparent)}
+.pg{display:flex;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-live="polite">
+  <div class="coin"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="gd" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff0a8"/><stop offset=".55" stop-color="#f5b301"/><stop offset="1" stop-color="#b27d00"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#gd)" stroke="#9a6a00" stroke-width="3"/><circle cx="60" cy="60" r="45" fill="none" stroke="#9a6a00" stroke-opacity=".55" stroke-width="3" stroke-dasharray="4 4"/><text x="60" y="72" text-anchor="middle" font-size="36" font-weight="800" fill="#7a5200" font-family="system-ui,sans-serif">R$</text></svg></div>
+  <div class="lbar"><i></i></div>
+  <div class="sub">Carregando painel…</div>
+</div>
+<div id="ld2" class="ld" role="status" aria-live="polite"></div>
+<header>
+  <div><h1>📈 Painel B3 – Bolsa, Dólar e Cripto</h1><div class="sub" id="clock">Atualizando…</div></div>
+  <div class="ctl"><button data-v="painel" class="act">📈 Painel</button><button data-v="dividendos">💰 Dividendos</button><button data-v="cripto">₿ Cripto</button><select id="lang" aria-label="Idioma"><option value="pt">🇧🇷 Português</option><option value="en">🇺🇸 English</option></select><button id="theme" aria-label="Tema">🌙 Modo escuro</button></div>
+</header>
+<main>
+<div id="v-painel" class="vw">
+  <div class="card"><b>Como usar:</b> os números mudam sozinhos a cada 30 minutos. Verde = subiu, vermelho = caiu.
+    <div class="tip">⚠️ <b>Fontes:</b> dólar do Banco Central (PTAX), ações da brapi.dev e relatório automático (por IA quando há chave configurada), atualizados pelo GitHub a cada 30 minutos em dias úteis. Se o arquivo de dados não existir, a página usa valores simulados e avisa no topo. Conteúdo educativo, não é recomendação de investimento.</div></div>
+
+  <div class="grid2">
+    <div class="card"><h2>🏆 Maiores altas agora</h2><div class="sub">Variação em relação ao fechamento anterior</div><div id="gain"></div></div>
+    <div class="card"><h2>📉 Maiores baixas agora</h2><div class="sub">Variação em relação ao fechamento anterior</div><div id="lose"></div></div>
+  </div>
+
+  <div class="card"><h2>Ações monitoradas (10 empresas)</h2>
+    <div class="tw"><table><thead><tr><th>Ação</th><th>Preço</th><th>Dia</th><th>3 meses</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="tip">💡 <b>Ticker</b> é o “código” da ação (PETR4 = Petrobras). “Dia” compara com o fechamento anterior; “3 meses” compara com o preço de 3 meses atrás.</div></div>
+
+  <div class="card"><h2>💵 Dólar na semana</h2>
+    <div><span class="big" id="usd">–</span> <span class="pill" id="usdchg"></span></div>
+    <svg id="cUsd" viewBox="0 0 600 240" role="img" aria-label="Gráfico do dólar na semana"></svg>
+    <div class="tip">🖱️ Passe o mouse (ou toque) sobre o gráfico para ver o valor do dólar em cada dia da semana.</div>
+    <div class="tip">💡 Dólar mais alto = produtos importados e viagens ficam mais caros; exportadoras (ex.: Vale, Suzano) tendem a ganhar.</div></div>
+
+  <div class="grid2">
+    <div class="card"><h2>🚀 5 melhores em 3 meses</h2><div class="sub">Valorização acumulada (%) por dia</div><svg id="cBest" viewBox="0 0 600 260"></svg><div class="leg" id="lBest"></div></div>
+    <div class="card"><h2>🔻 5 piores em 3 meses</h2><div class="sub">Variação acumulada (%) por dia</div><svg id="cWorst" viewBox="0 0 600 260"></svg><div class="leg" id="lWorst"></div></div>
+  </div>
+
+  <div class="card"><h2>📝 Relatório curto: o que acompanhar</h2><div id="report"></div>
+    <div class="tip">Isto é material educativo, não recomendação de compra ou venda. Converse com um profissional habilitado antes de investir.</div></div>
+</div>
+<div id="v-div" class="vw" hidden>
+  <div class="card"><h2>💰 Dividendos: as 5 maiores altas em 3 meses</h2><div class="sub">Relação entre a valorização e os proventos pagos no mesmo período</div>
+    <div class="tw"><table><thead><tr><th>Ação</th><th>Valorização 3m</th><th>Dividendos 3m</th><th>Yield 3m</th><th>Retorno total</th></tr></thead><tbody id="drows"></tbody></table></div>
+    <div class="tip">💡 Yield = dividendos pagos nos últimos 3 meses ÷ preço atual. Retorno total = valorização + yield, uma conta simples que ignora impostos.</div>
+    <div class="tip">⚠️ JCP (juros sobre capital próprio) costuma ter imposto retido na fonte, então o valor recebido é menor que o mostrado. O passado não garante pagamentos futuros. Conteúdo educativo, não é recomendação de investimento.</div></div>
+  <div class="card"><h2>📅 Pagamentos recentes</h2><div class="sub">Proventos das 5 ações acima, nos últimos 3 meses</div><div id="pag"></div></div>
+</div>
+<div id="v-cr" class="vw" hidden>
+  <div class="card"><h2>₿ Cripto: as 5 maiores altas em 3 meses</h2><div class="sub">Preços em reais (R$)</div>
+    <div class="tw"><table><thead><tr><th>Moeda</th><th>Preço</th><th>24 h</th><th>3 meses</th></tr></thead><tbody id="crrows"></tbody></table></div></div>
+  <div class="card"><h2>📊 Valorização nos últimos 3 meses</h2><div class="sub">Variação acumulada (%) por dia</div>
+    <svg id="cCr" viewBox="0 0 600 260" role="img" aria-label="Cripto"></svg><div class="leg" id="lCr"></div>
+    <div class="tip">💡 “24 h” é a variação nas últimas 24 horas. Cripto negocia o tempo todo, então não existe fechamento do dia como na B3.</div>
+    <div class="tip">⚠️ Criptomoedas são muito voláteis e podem perder valor rapidamente. Conteúdo educativo, não é recomendação de investimento.</div></div>
+</div>
+</main>
+<script>
+var S=[["PETR4","Petrobras",38.2,31],["VALE3","Vale",62.4,-6],["ITUB4","Itaú Unibanco",34.8,24],["BBDC4","Bradesco",13.9,-9],["BBAS3","Banco do Brasil",24.6,-14],["WEGE3","WEG",47.3,18],["ABEV3","Ambev",12.1,-4],["MGLU3","Magazine Luiza",9.4,-27],["RENT3","Localiza",41.7,-19],["SUZB3","Suzano",55.9,12]]
+.map(function(a){return{t:a[0],n:a[1],p:a[2],o:a[2],ytd:a[3]}});
+S.forEach(function(a,i){var v=[3.1,4.6,0.9,1.35,2.2,0,1.7,5.4,0.8,1.1][i],T0=function(d){return new Date(Date.now()-d*864e5).toISOString()};
+  a.pagamentos=v?[{tipo:i%2?"JCP":"Dividendo",data:T0(8+i*6),valor:v/4},{tipo:i%2?"JCP":"Dividendo",data:T0(50+i*3),valor:v/4}]:[]});
+var CR=[["BTC","Bitcoin",371000,2.6,18],["ETH","Ethereum",14800,1.1,32],["SOL","Solana",780,4.3,55],["BNB","BNB",3300,-0.4,12],["XRP","XRP",12.5,0.8,-8],["ADA","Cardano",3.1,-1.2,-15],["DOGE","Dogecoin",1.05,6.2,41],["AVAX","Avalanche",190,2.2,27]].map(function(a,k){var n=90,ser=[],lab=[];
+  for(var i=0;i<n;i++){var d=new Date(Date.now()-(n-1-i)*864e5);lab.push(("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2));ser.push(i===0?0:i===n-1?a[4]:+(a[4]*i/(n-1)+Math.sin(k*1.7+i*.22)*Math.abs(a[4])*.14+Math.sin(i*.7+k)*Math.abs(a[4])*.04).toFixed(2))}
+  return{coin:a[0],nome:a[1],p:a[2],v24:a[3],g3:a[4],ser:ser,lab:lab}});
+var MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov"];
+var COL=["#2563eb","#0a8f4e","#d97706","#9333ea","#e11d48"];
+var $=function(i){return document.getElementById(i)};
+var fmt=function(v,d){return v.toLocaleString(LOC,{minimumFractionDigits:d||2,maximumFractionDigits:d||2})};
+function ic(a,n){var sym=a.t||a.coin||"?",tx=sym.replace(/\d+$/,"").slice(0,n||2),h=0;for(var i=0;i<sym.length;i++)h=(h*31+sym.charCodeAt(i))%360;var bg="hsl("+h+",55%,42%)";
+  if(a.logo)return'<img class="ic" src="'+esc(a.logo)+'" alt="" data-t="'+esc(tx)+'" data-c="'+bg+'">';
+  return'<span class="ic" style="background:'+bg+'">'+esc(tx)+'</span>'}
+document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.dataset&&t.dataset.t){var x=document.createElement("span");x.className="ic";x.style.background=t.dataset.c;x.textContent=t.dataset.t;t.replaceWith(x)}},true);
+var money=function(v){return"R$ "+(+v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var pc=function(v){return (v>=0?"+":"")+fmt(v)+"%"};
+var cl=function(v){return v>=0?"up":"down"};
+
+var stamp=null,relIA=null,relFonte=null,LANG="pt",LOC="pt-BR";try{LANG=localStorage.getItem("lang")||"pt"}catch(e){}
+var real={usd:false,acoes:false};
+/* tema */
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("theme").textContent=t==="dark"?"☀️ Modo claro":"🌙 Modo escuro";try{localStorage.setItem("tema",t)}catch(e){}}
+var saved=null;try{saved=localStorage.getItem("tema")}catch(e){}
+setTheme(saved||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("theme").onclick=function(){setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")};
+
+/* gráfico de linhas em SVG */
+function line(id,series,labels,unit){
+  var W=600,H=id==="cUsd"?240:260,L=unit==="R$"?66:44,R=12,T=12,B=26;
+  var all=[].concat.apply([],series.map(function(s){return s.d}));
+  var mn=Math.min.apply(0,all),mx=Math.max.apply(0,all),pad=(mx-mn)*.1||.1;mn-=pad;mx+=pad;
+  var x=function(i){return L+i*(W-L-R)/(labels.length-1)},y=function(v){return T+(mx-v)*(H-T-B)/(mx-mn)};
+  var g="";
+  for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+(unit==="R$"?money(v):fmt(v,0))+'</text>'}
+  var stp=Math.ceil(labels.length/7),nl=labels.length-1;
+  labels.forEach(function(l,i){if(i!==nl&&(i%stp!==0||nl-i<stp*0.6))return;g+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="'+(i===nl?"end":i===0?"start":"middle")+'" font-size="11" fill="var(--muted)">'+l+'</text>'});
+  series.forEach(function(s){
+    g+='<polyline fill="none" stroke="'+s.c+'" stroke-width="2.5" stroke-linejoin="round" points="'+s.d.map(function(v,i){return x(i)+","+y(v)}).join(" ")+'"/>';
+    g+='<circle cx="'+x(s.d.length-1)+'" cy="'+y(s.d[s.d.length-1])+'" r="4" fill="'+s.c+'"/>';
+  });
+  if(id==="cUsd"){geo={W:W,n:labels.length};
+    if(hv>=0){var v=series[0].d[hv],px=x(hv),py=y(v),tx=Math.min(Math.max(px-60,L),W-R-124),dv=(v/series[0].d[0]-1)*100;
+      g+='<line x1="'+px+'" x2="'+px+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--muted)" stroke-dasharray="4 3"/>'
+      +'<circle cx="'+px+'" cy="'+py+'" r="6" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>'
+      +'<rect x="'+tx+'" y="'+(T+2)+'" width="124" height="58" rx="6" fill="var(--card)" stroke="var(--line)"/>'
+      +'<text x="'+(tx+8)+'" y="'+(T+19)+'" font-size="12" fill="var(--muted)">'+labels[hv]+'</text>'
+      +'<text x="'+(tx+8)+'" y="'+(T+37)+'" font-size="14" font-weight="700" fill="var(--text)">'+money(v)+'</text>'
+      +'<text x="'+(tx+8)+'" y="'+(T+53)+'" font-size="11" fill="'+(dv>=0?'var(--up)':'var(--down)')+'">'+pc(dv)+' <tspan>vs. 1º dia</tspan></text>';}}
+  $(id).innerHTML=g;
+}
+
+/* séries do ano (simuladas, terminam no valor "No ano") */
+function ytdSeries(a,idx){var n=MES.length,d=[];for(var i=0;i<n;i++){d.push(i===n-1?a.ytd:+(a.ytd*(i+1)/n+Math.sin(idx*2.3+i*1.3)*Math.abs(a.ytd)*.18).toFixed(1))}return d}
+var sorted=S.slice().sort(function(a,b){return b.ytd-a.ytd});
+var best=sorted.slice(0,5),worst=sorted.slice(-5).reverse();
+function ytdChart(id,leg,list){
+  line(id,list.map(function(a,i){return{c:COL[i],d:a.ser||ytdSeries(a,S.indexOf(a))}}),(list[0].lab||MES),"%");
+  $(leg).innerHTML=list.map(function(a,i){return'<span><i style="background:'+COL[i]+'"></i>'+a.t+' <b class="'+cl(a.ytd)+'">'+pc(a.ytd)+'</b></span>'}).join("");
+}
+ytdChart("cBest","lBest",best);ytdChart("cWorst","lWorst",worst);
+
+/* dólar semanal */
+var DIAS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],usd=[5.31,5.34,5.29,5.36,5.38,5.35,5.37],usdOpen=usd[0];
+var hv=-1,geo=null;
+(function(){var s=$("cUsd");s.style.cursor="crosshair";
+  function mv(e){if(!geo)return;var r=s.getBoundingClientRect(),cx=e.touches?e.touches[0].clientX:e.clientX,px=(cx-r.left)*geo.W/r.width,i=Math.round((px-44)/((geo.W-44-12)/(geo.n-1)));hv=Math.max(0,Math.min(geo.n-1,i));drawUsd()}
+  s.addEventListener("mousemove",mv);s.addEventListener("touchstart",mv,{passive:true});s.addEventListener("touchmove",mv,{passive:true});
+  s.addEventListener("mouseleave",function(){hv=-1;drawUsd()});
+})();
+function drawUsd(){
+  line("cUsd",[{c:"var(--accent)",d:usd}],DIAS,"R$");
+  var v=usd[usd.length-1],ch=(v/usd[0]-1)*100;
+  $("usd").textContent=money(v);
+  var p=$("usdchg");p.innerHTML=pc(ch)+" <span>na semana</span>";p.className="pill "+cl(ch);
+}
+
+/* tabela e destaques */
+function dayChg(a){return(a.p/a.o-1)*100}
+function box(list){return list.map(function(a){var c=dayChg(a);return'<div class="flash" style="display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px solid var(--line)"><span>'+ic(a)+'<b>'+a.t+'</b> <span class="sub">'+a.n+'</span></span><span class="'+cl(c)+'"><b>'+pc(c)+'</b></span></div>'}).join("")}
+function render(){
+  var r=S.slice().sort(function(a,b){return dayChg(b)-dayChg(a)});
+  $("gain").innerHTML=box(r.slice(0,3));
+  $("lose").innerHTML=box(r.slice(-3).reverse());
+  $("rows").innerHTML=r.map(function(a){var c=dayChg(a);return'<tr><td>'+ic(a)+'<b>'+a.t+'</b> <span class="sub">'+a.n+'</span></td><td>'+money(a.p)+'</td><td class="'+cl(c)+'">'+pc(c)+'</td><td class="'+cl(a.ytd)+'">'+pc(a.ytd)+'</td></tr>'}).join("");
+  drawUsd();
+  var agora=stamp?new Date(stamp):new Date(),prox=new Date(agora.getTime()+30*60*1000),hm={hour:"2-digit",minute:"2-digit"};
+  $("clock").innerHTML="<span>Última atualização:</span> "+agora.toLocaleTimeString(LOC,hm)+" · <span>próxima:</span> "+prox.toLocaleTimeString(LOC,hm)+" · <span>Dólar:</span> "+(real.usd?"PTAX Banco Central":"<span>simulado</span>")+" · <span>Ações:</span> "+(real.acoes?"brapi.dev":"<span>simulado</span>");
+}
+function jit(a){a.p=Math.max(1,a.p*(1+(Math.random()-.5)*.012))}
+async function getDados(){
+  var r=await fetch("dados.json?t="+Date.now());if(!r.ok)throw 0;var d=await r.json();
+  usd=d.usd.values;DIAS=d.usd.labels;S=d.acoes.map(function(a){a.ytd=a.variacao_3m!=null?a.variacao_3m:(a.ytd||0);a.ok=a.historico_disponivel!==false;a.logo=a.logo||a.logourl;return a});stamp=d.atualizado;relIA=d.relatorio||null;relFonte=d.fonte_relatorio;
+  real.usd=real.acoes=true;
+  if(d.cripto&&d.cripto.length){CR=d.cripto;real.cripto=true}else real.cripto=false;
+}
+function rank(){sorted=S.filter(function(a){return a.ok!==false}).sort(function(a,b){return b.ytd-a.ytd});best=sorted.slice(0,5);worst=sorted.slice(-5).reverse();ytdChart("cBest","lBest",best);ytdChart("cWorst","lWorst",worst)}
+async function tick(){
+  try{await getDados()}catch(e){real.usd=real.acoes=false;relIA=null;usd[usd.length-1]=Math.max(4,usd[usd.length-1]+(Math.random()-.5)*.02);S.forEach(jit)}
+  rank();render();report();divView();criptoView();
+}
+
+/* relatório */
+function report(){
+  if(relIA){var r=$("report");r.textContent="";relIA.split("\n").forEach(function(l){l=l.trim();if(!l)return;var p=document.createElement("p");p.textContent=l.replace(/^- /,"• ");r.appendChild(p)});var n=document.createElement("div");n.className="sub";n.textContent=relFonte==="ia"?"🤖 Relatório escrito por IA (Claude) com os dados desta atualização.":"📋 Relatório gerado automaticamente com os dados desta atualização.";r.appendChild(n);if(LANG!=="pt"){var m=document.createElement("div");m.className="sub";m.textContent="O texto do relatório é gerado em português.";r.appendChild(m)}return}
+  var b=best[0],w=worst[0],b2=best[1];
+  $("report").innerHTML='<ul>'
+  +'<li><b>Acompanhar de perto – força em 3 meses:</b> '+b.t+' ('+b.n+', '+pc(b.ytd)+') <span>e</span> '+b2.t+' ('+pc(b2.ytd)+'). <span>Pergunte-se: a alta vem de lucro crescente ou só de otimismo?</span></li>'
+  +'<li><b>Acompanhar de perto – fraqueza em 3 meses:</b> '+w.t+' ('+w.n+', '+pc(w.ytd)+'). <span>Queda grande pode ser oportunidade ou sinal de problema; entenda o motivo antes de qualquer conclusão.</span></li>'
+  +'<li><b>Dólar:</b> afeta exportadoras (Vale, Suzano) e empresas endividadas em moeda estrangeira.</li>'
+  +'<li><b>Juros (Selic):</b> juros altos costumam pesar sobre varejo (MGLU3) e favorecer bancos (ITUB4, BBAS3).</li>'
+  +'<li><b>Boa prática:</b> diversifique, pesquise os resultados trimestrais e mantenha sua reserva de emergência antes de investir em ações.</li></ul>';
+}
+var I={en:{
+"📈 Painel B3 – Bolsa, Dólar e Cripto":"📈 B3 Dashboard – Stocks, US Dollar & Crypto","Atualizando…":"Updating…",
+"🌙 Modo escuro":"🌙 Dark mode","☀️ Modo claro":"☀️ Light mode","💰 Dividendos":"💰 Dividends","📈 Painel":"📈 Dashboard",
+"Como usar:":"How to use:","os números mudam sozinhos a cada 30 minutos. Verde = subiu, vermelho = caiu.":"numbers update by themselves every 30 minutes. Green = up, red = down.",
+"Fontes:":"Sources:","dólar do Banco Central (PTAX), ações da brapi.dev e relatório automático (por IA quando há chave configurada), atualizados pelo GitHub a cada 30 minutos em dias úteis. Se o arquivo de dados não existir, a página usa valores simulados e avisa no topo. Conteúdo educativo, não é recomendação de investimento.":"US dollar rate from the Brazilian Central Bank (PTAX), stocks from brapi.dev and an automatic report (by AI when a key is set), updated by GitHub every 30 minutes on business days. If the data file does not exist, the page uses simulated values and warns at the top. Educational content, not investment advice.",
+"🏆 Maiores altas agora":"🏆 Biggest gainers now","📉 Maiores baixas agora":"📉 Biggest losers now","Variação em relação ao fechamento anterior":"Change from the previous close",
+"Ações monitoradas (10 empresas)":"Monitored stocks (10 companies)","Ação":"Stock","Preço":"Price","Dividendos 3m":"Dividends 3m","Dia":"Day","3 meses":"3 months",
+"é o “código” da ação (PETR4 = Petrobras). “Dia” compara com o fechamento anterior; “3 meses” compara com o preço de 3 meses atrás.":"is the stock’s “code” (PETR4 = Petrobras). “Day” compares with the previous close; “3 months” compares with the price 3 months ago.",
+"💵 Dólar na semana":"💵 US dollar this week","🖱️ Passe o mouse (ou toque) sobre o gráfico para ver o valor do dólar em cada dia da semana.":"🖱️ Hover (or tap) the chart to see the dollar value on each day of the week.",
+"💡 Dólar mais alto = produtos importados e viagens ficam mais caros; exportadoras (ex.: Vale, Suzano) tendem a ganhar.":"💡 A higher dollar = imports and travel get more expensive; exporters (e.g. Vale, Suzano) tend to gain.",
+"🚀 5 melhores em 3 meses":"🚀 Top 5 in 3 months","Valorização acumulada (%) por dia":"Cumulative gain (%) per day","🔻 5 piores em 3 meses":"🔻 Bottom 5 in 3 months","Variação acumulada (%) por dia":"Cumulative change (%) per day",
+"📝 Relatório curto: o que acompanhar":"📝 Short report: what to watch","Isto é material educativo, não recomendação de compra ou venda. Converse com um profissional habilitado antes de investir.":"This is educational material, not a recommendation to buy or sell. Talk to a qualified professional before investing.",
+"Última atualização:":"Last update:","próxima:":"next:","Dólar:":"US dollar:","Ações:":"Stocks:","simulado":"simulated","na semana":"this week","vs. 1º dia":"vs. 1st day",
+"Acompanhar de perto – força em 3 meses:":"Keep an eye on – strength over 3 months:","Acompanhar de perto – fraqueza em 3 meses:":"Keep an eye on – weakness over 3 months:","e":"and",
+"Pergunte-se: a alta vem de lucro crescente ou só de otimismo?":"Ask yourself: is the rise from growing profit or just optimism?","Queda grande pode ser oportunidade ou sinal de problema; entenda o motivo antes de qualquer conclusão.":"A big drop can be an opportunity or a sign of trouble; understand the reason before any conclusion.",
+"afeta exportadoras (Vale, Suzano) e empresas endividadas em moeda estrangeira.":"affects exporters (Vale, Suzano) and companies with foreign-currency debt.","Juros (Selic):":"Interest rates (Selic):","juros altos costumam pesar sobre varejo (MGLU3) e favorecer bancos (ITUB4, BBAS3).":"high rates tend to weigh on retail (MGLU3) and favor banks (ITUB4, BBAS3).",
+"Boa prática:":"Good practice:","diversifique, pesquise os resultados trimestrais e mantenha sua reserva de emergência antes de investir em ações.":"diversify, check quarterly results and keep your emergency fund before investing in stocks.",
+"🤖 Relatório escrito por IA (Claude) com os dados desta atualização.":"🤖 Report written by AI (Claude) from this update’s data.","📋 Relatório gerado automaticamente com os dados desta atualização.":"📋 Report generated automatically from this update’s data.","O texto do relatório é gerado em português.":"The report text is generated in Portuguese.",
+"💰 Dividendos: as 5 maiores altas em 3 meses":"💰 Dividends: the 5 biggest gainers in 3 months","Relação entre a valorização e os proventos pagos no mesmo período":"Relationship between price gain and payouts in the same period",
+"Valorização 3m":"Gain 3m","Dividendos 3m (R$)":"Dividends 3m (R$)","Yield 3m":"Yield 3m","Retorno total":"Total return",
+"💡 Yield = dividendos pagos nos últimos 3 meses ÷ preço atual. Retorno total = valorização + yield, uma conta simples que ignora impostos.":"💡 Yield = dividends paid in the last 3 months ÷ current price. Total return = gain + yield, a simple calculation that ignores taxes.",
+"⚠️ JCP (juros sobre capital próprio) costuma ter imposto retido na fonte, então o valor recebido é menor que o mostrado. O passado não garante pagamentos futuros. Conteúdo educativo, não é recomendação de investimento.":"⚠️ JCP (interest on equity) usually has tax withheld at source, so the amount received is lower than shown. The past does not guarantee future payments. Educational content, not investment advice.",
+"📅 Pagamentos recentes":"📅 Recent payouts","Proventos das 5 ações acima, nos últimos 3 meses":"Payouts of the 5 stocks above, in the last 3 months","pago em":"paid on","Dividendo":"Dividend","Sem dados de pagamentos nesta atualização.":"No payout data in this update.","Exemplo com valores simulados.":"Example with simulated values.",
+"Carregando painel…":"Loading dashboard…","Carregando dividendos…":"Loading dividends…","Carregando cripto…":"Loading crypto…","₿ Cripto":"₿ Crypto",
+"₿ Cripto: as 5 maiores altas em 3 meses":"₿ Crypto: the 5 biggest gainers in 3 months","Preços em reais (R$)":"Prices in Brazilian reais (R$)","Moeda":"Coin","📊 Valorização nos últimos 3 meses":"📊 Price gain over the last 3 months",
+"💡 “24 h” é a variação nas últimas 24 horas. Cripto negocia o tempo todo, então não existe fechamento do dia como na B3.":"💡 “24 h” is the change over the last 24 hours. Crypto trades around the clock, so there is no daily close like on B3.",
+"⚠️ Criptomoedas são muito voláteis e podem perder valor rapidamente. Conteúdo educativo, não é recomendação de investimento.":"⚠️ Cryptocurrencies are very volatile and can lose value quickly. Educational content, not investment advice.","Fev":"Feb","Abr":"Apr","Mai":"May","Ago":"Aug","Set":"Sep","Out":"Oct","Dez":"Dec"}};
+var WP=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],WD={en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]};
+var LOCS={pt:"pt-BR",en:"en-US"};
+function T(k){if(LANG==="pt")return k;var d=I[LANG][k];if(d)return d;var m=k.match(/^(Seg|Ter|Qua|Qui|Sex|Sáb|Dom)(\s.*)?$/);return m?WD[LANG][WP.indexOf(m[1])]+(m[2]||""):k}
+var obs;
+function tr(){var w=document.createTreeWalker(document.body,4),n,nm;
+  while(n=w.nextNode()){nm=n.parentNode.nodeName;if(nm==="OPTION"||nm==="SCRIPT"||nm==="STYLE")continue;
+    var v=n.nodeValue,o=(n.__t!==undefined&&v===n.__t)?n.__o:v;n.__o=o;var k=o.trim();if(!k)continue;
+    var t=T(k),r=t===k?o:o.replace(k,t);if(r!==v)n.nodeValue=r;n.__t=n.nodeValue}
+  if(obs)obs.takeRecords()}
+function setLang(l){LANG=l;LOC=LOCS[l];try{localStorage.setItem("lang",l)}catch(e){}
+  document.documentElement.lang={pt:"pt-BR",en:"en"}[l];$("lang").value=l;render();report();divView();tr()}
+function div3(a){var lim=Date.now()-91*864e5,t=0;(a.pagamentos||[]).forEach(function(p){var d=new Date(p.data);if(!isNaN(d)&&d>=lim&&d<=Date.now())t+=+p.valor||0});return t}
+function esc(x){return String(x).replace(/[&<>"]/g,"")}
+function divView(){var L=(best||[]).slice(0,5),P=[];
+  $("drows").innerHTML=L.map(function(a){var d=div3(a),y=d/a.p*100;
+    (a.pagamentos||[]).forEach(function(p){var dt=new Date(p.data);if(!isNaN(dt)&&dt>=Date.now()-91*864e5&&dt<=Date.now())P.push({a:a,t:a.t,tipo:p.tipo||"Provento",d:dt,v:+p.valor||0})});
+    return'<tr><td>'+ic(a)+'<b>'+esc(a.t)+'</b> <span class="sub">'+esc(a.n)+'</span></td><td class="'+cl(a.ytd)+'">'+pc(a.ytd)+'</td><td>'+(d>0?money(d):"–")+'</td><td>'+(d>0?fmt(y,1)+"%":"–")+'</td><td class="'+cl(a.ytd+y)+'"><b>'+pc(a.ytd+y)+'</b></td></tr>'}).join("");
+  P.sort(function(a,b){return b.d-a.d});
+  $("pag").innerHTML=(P.length?P.slice(0,8).map(function(x){return'<div class="pg"><span>'+ic(x.a)+'<b>'+esc(x.t)+'</b> <span class="tag'+(/jcp|juros/i.test(x.tipo)?" jcp":"")+'">'+esc(x.tipo)+'</span></span><span class="sub"><span>pago em</span> '+x.d.toLocaleDateString(LOC,{day:"2-digit",month:"2-digit"})+'</span><b class="up">'+money(x.v)+'</b></div>'}).join(""):'<div class="sub">Sem dados de pagamentos nesta atualização.</div>')+(real.acoes?"":'<div class="sub">Exemplo com valores simulados.</div>')}
+var VIEWS=["painel","dividendos","cripto"],curView="painel",busy=false;
+function view(v){if(VIEWS.indexOf(v)<0)v="painel";curView=v;$("v-painel").hidden=v!=="painel";$("v-div").hidden=v!=="dividendos";$("v-cr").hidden=v!=="cripto";
+  [].forEach.call(document.querySelectorAll("[data-v]"),function(b){b.classList.toggle("act",b.dataset.v===v)});
+  if(v==="dividendos")divView();if(v==="cripto")criptoView();if(location.hash!=="#"+v)location.hash=v}
+var WAL='<div class="wal"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="cn"><circle cx="75" cy="38" r="17" fill="#f5b301" stroke="#9a6a00" stroke-width="2.5"/><text x="75" y="44" text-anchor="middle" font-size="17" font-weight="800" fill="#7a5200" font-family="system-ui,sans-serif">R$</text></g><g class="wb"><rect x="22" y="68" width="106" height="64" rx="12" fill="#2563eb"/><rect x="22" y="68" width="106" height="14" rx="7" fill="#1d4ed8"/><rect x="90" y="92" width="40" height="24" rx="8" fill="#1e40af"/><circle cx="106" cy="104" r="5" fill="#facc15"/></g></svg></div><div class="sub">Carregando dividendos…</div>';
+var BOLT='<svg class="bolt" viewBox="0 0 110 130" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M68 4 L16 74 H52 L40 126 L96 50 H60 Z" fill="url(#bg)" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/></svg><div class="sub">Carregando cripto…</div>';
+var COINL=$("loader").innerHTML.replace('<div class="lbar"><i>','<div class="lbar"><i style="animation-duration:1.65s">');
+function go(v){if(busy||v===curView)return;
+  busy=true;var o=$("ld2");o.innerHTML=v==="dividendos"?WAL:v==="cripto"?BOLT:COINL;o.classList.add("on");
+  setTimeout(function(){view(v);o.classList.remove("on");busy=false},1650)}
+[].forEach.call(document.querySelectorAll("[data-v]"),function(b){b.onclick=function(){go(b.dataset.v)}});
+addEventListener("hashchange",function(){var v=location.hash.slice(1);if(v!==curView&&!busy)view(v)});
+function criptoView(){var L=CR.map(function(c){c.logo=c.logo||c.coinImageUrl;if(c.g3==null)c.g3=c.ser&&c.ser.length?c.ser[c.ser.length-1]:0;return c}).sort(function(a,b){return b.g3-a.g3}).slice(0,5);
+  $("crrows").innerHTML=L.map(function(c){return'<tr><td>'+ic(c,3)+'<b>'+esc(c.coin)+'</b> <span class="sub">'+esc(c.nome||"")+'</span></td><td>'+money(c.p)+'</td><td class="'+cl(c.v24||0)+'">'+pc(c.v24||0)+'</td><td class="'+cl(c.g3)+'"><b>'+pc(c.g3)+'</b></td></tr>'}).join("");
+  line("cCr",L.map(function(c,i){return{c:COL[i],d:c.ser||[0,c.g3]}}),L[0].lab||["",""],"%");
+  $("lCr").innerHTML=L.map(function(c,i){return'<span><i style="background:'+COL[i]+'"></i>'+esc(c.coin)+' <b class="'+cl(c.g3)+'">'+pc(c.g3)+'</b></span>'}).join("")+(real.cripto?"":'<span class="sub">Exemplo com valores simulados.</span>')}
+$("lang").onchange=function(){setLang(this.value)};
+obs=new MutationObserver(function(){tr()});obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+
+if(!I[LANG]&&LANG!=="pt")LANG="pt";LOC=LOCS[LANG];$("lang").value=LANG;document.documentElement.lang=LOC;
+view(location.hash.slice(1));
+report();tick();tr();setInterval(tick,30*60*1000);
+setTimeout(function(){var l=$("loader");l.classList.add("off");setTimeout(function(){l.remove()},500)},2000);
+</script>
+</body>
+</html>

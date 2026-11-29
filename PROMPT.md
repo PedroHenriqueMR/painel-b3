@@ -1,6 +1,6 @@
 # Prompts usados para gerar o Painel B3
 
-Este projeto foi criado com ajuda de uma IA (Claude, da Anthropic). Abaixo estão os prompts, na ordem em que foram usados.
+Este projeto foi criado em conversa com uma IA (Claude, da Anthropic). Abaixo estão os pedidos, na ordem em que foram feitos.
 
 ## 1. Prompt inicial
 
@@ -17,23 +17,41 @@ Este projeto foi criado com ajuda de uma IA (Claude, da Anthropic). Abaixo estã
 > O usuário vai poder escolher se prefere o site modo dark ou não.
 > Algo bem didático.
 
-## 2. Ajustes pedidos depois
+## 2. Evolução do projeto (pedidos seguintes)
 
-1. **Gráfico do dólar:** ao passar o mouse sobre a linha, mostrar o valor em outros períodos.
-2. **Atualização:** os dados são atualizados a cada 30 minutos.
-3. **Dados reais:** usar a API do Banco Central (dólar PTAX) e uma API de cotações (brapi.dev) para as ações.
-4. **Automação no Git:** o GitHub Actions busca os dados e salva em `dados.json`, que o site lê.
-5. **Relatório com IA:** o relatório "o que acompanhar" passa a ser escrito por uma IA (Claude) a cada atualização, sem recomendar compra ou venda.
+**Dados e automação**
+1. Gráfico do dólar: ao passar o mouse sobre a linha, mostrar o valor em outros períodos.
+2. Atualização a cada 30 minutos.
+3. Usar a API do Banco Central (dólar PTAX) e uma API de cotações (brapi.dev) para dados reais.
+4. Publicar no GitHub Pages e automatizar a busca de dados com GitHub Actions, salvando em `dados.json`.
+5. Relatório "o que acompanhar" escrito por IA (Claude) a cada atualização, sem recomendar compra ou venda.
+6. Mudança de período das ações: de "no ano" para **últimos 3 meses**, com histórico diário.
 
-## 3. Prompt usado dentro da automação (relatório por IA)
+**Novas telas**
+7. Tela separada de **dividendos**, com as 5 ações de maior alta em 3 meses e os proventos pagos no período.
+8. Tela de **criptomoedas**, com as 5 de maior valorização e gráfico dos últimos 3 meses.
+9. Título do painel: **Bolsa, Dólar e Cripto**.
+
+**Experiência**
+10. Tela de loading com moeda girando antes de abrir o painel (3 s, depois reduzida para 2 s).
+11. Loading ao ir para Dividendos: moeda caindo em uma carteira.
+12. Loading ao ir para Cripto: raio.
+13. Loading também ao voltar para o Painel.
+14. Valores no formato `R$ 123,00` em todas as páginas.
+15. Mostrar o ícone (logotipo) das ações e das moedas.
+16. Tradução do site para português, inglês e espanhol; depois, remoção do espanhol (ficaram português e inglês).
+17. Escolha entre modo claro e escuro.
+
+## 3. Prompt usado dentro da automação
 
 O script `scripts/atualizar.py` envia à IA, a cada atualização:
 
-- **Instrução de sistema:** analista financeiro didático, em português do Brasil, para iniciantes. Nunca recomendar comprar ou vender e não inventar notícias nem dados.
-- **Pedido:** relatório curto (até 130 palavras) com 4 linhas: destaque do dia, o que acompanhar nas melhores do ano, o que acompanhar nas piores do ano e uma nota sobre o dólar.
-- **Dados enviados:** preço, variação do dia e variação do ano de cada ação, mais a variação semanal do dólar.
+- **Instrução de sistema:** analista financeiro didático, em português do Brasil, para iniciantes. Nunca recomendar comprar ou vender, não inventar notícias nem dados além dos fornecidos e diferenciar a variação do dia da variação de 3 meses.
+- **Pedido:** relatório curto (até 150 palavras) com 5 linhas, cada uma começando com `- `: destaque do dia, melhores ações em 3 meses, piores ações em 3 meses, movimentação do dólar e destaque das criptomoedas (lembrando que são muito voláteis). Texto puro, sem markdown.
+- **Dados enviados:** preço, variação do dia e de 3 meses de cada ação, variação do dólar e as 5 criptomoedas que mais subiram, tudo formatado em `R$ 1.234,56` e `+1,27%`.
 
 ## Observações
 
 - Conteúdo educativo, **não é recomendação de investimento**.
-- Chaves de API ficam nos *Secrets* do GitHub, nunca no código.
+- As chaves de API ficam nos *Secrets* do GitHub, nunca no código.
+- Os dividendos e a cripto da brapi podem exigir plano pago; o script tem alternativas (CoinGecko para cripto) e segue sem dividendos quando o plano não os libera.

@@ -1,0 +1,26 @@
+name: Atualizar dados
+on:
+  schedule:
+    - cron: "*/30 13-21 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscar dados e gerar relatório
+        run: python scripts/atualizar.py
+        env:
+          BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Salvar dados.json
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add dados.json
+          git diff --cached --quiet || (git commit -m "Atualiza dados" && git push)

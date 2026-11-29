@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-11-29T01:05:19.155842+00:00",
+  "atualizado": "2026-11-29T12:42:40.489576+00:00",
   "periodo_acoes": "3mo",
   "usd": {
     "labels": [
@@ -157,7 +157,85 @@
         "27/11",
         "29/11"
       ],
-      "historico_disponivel": true
+      "historico_disponivel": true,
+      "logo": "https://icons.brapi.dev/icons/PETR4.svg",
+      "pagamentos": [
+        {
+          "tipo": "Dividendo",
+          "data": "2026-12-23T03:00:00.000Z",
+          "valor": 1.21035949
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-12-21T03:00:00.000Z",
+          "valor": 0.20250435
+        },
+        {
+          "tipo": "Dividendo",
+          "data": "2026-12-21T03:00:00.000Z",
+          "valor": 0.47156696
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-11-23T03:00:00.000Z",
+          "valor": 0.67407131
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-09-21T03:00:00.000Z",
+          "valor": 0.35048636
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-08-20T03:00:00.000Z",
+          "valor": 0.35048636
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-06-22T03:00:00.000Z",
+          "valor": 0.31311454
+        },
+        {
+          "tipo": "Dividendo",
+          "data": "2026-06-22T03:00:00.000Z",
+          "valor": 0.02038398
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-05-20T03:00:00.000Z",
+          "valor": 0.31311454
+        },
+        {
+          "tipo": "Dividendo",
+          "data": "2026-05-20T03:00:00.000Z",
+          "valor": 0.01649003
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-03-20T03:00:00.000Z",
+          "valor": 0.17518233
+        },
+        {
+          "tipo": "Dividendo",
+          "data": "2026-03-20T03:00:00.000Z",
+          "valor": 0.29642144
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-02-20T03:00:00.000Z",
+          "valor": 0.47160378
+        },
+        {
+          "tipo": "JCP",
+          "data": "2025-12-22T03:00:00.000Z",
+          "valor": 0.13504029
+        },
+        {
+          "tipo": "Dividendo",
+          "data": "2025-12-22T03:00:00.000Z",
+          "valor": 0.20092175
+        }
+      ]
     },
     {
       "t": "VALE3",
@@ -294,7 +372,35 @@
         "27/11",
         "29/11"
       ],
-      "historico_disponivel": true
+      "historico_disponivel": true,
+      "logo": "https://icons.brapi.dev/icons/VALE3.svg",
+      "pagamentos": [
+        {
+          "tipo": "JCP",
+          "data": "2026-09-02T03:00:00.000Z",
+          "valor": 1.568705805
+        },
+        {
+          "tipo": "Dividendo",
+          "data": "2026-09-02T03:00:00.000Z",
+          "valor": 0.462016093
+        },
+        {
+          "tipo": "Dividendo",
+          "data": "2026-03-04T03:00:00.000Z",
+          "valor": 0.768133538
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-03-04T03:00:00.000Z",
+          "valor": 1.569535033
+        },
+        {
+          "tipo": "Dividendo",
+          "data": "2026-01-07T03:00:00.000Z",
+          "valor": 1.244102486
+        }
+      ]
     },
     {
       "t": "ITUB4",
@@ -431,7 +537,100 @@
         "27/11",
         "29/11"
       ],
-      "historico_disponivel": true
+      "historico_disponivel": true,
+      "logo": "https://icons.brapi.dev/icons/ITUB4.svg",
+      "pagamentos": [
+        {
+          "tipo": "JCP",
+          "data": "2027-01-04T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-12-01T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-11-03T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-10-01T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-09-01T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-08-28T03:00:00.000Z",
+          "valor": 0.36188
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-08-28T03:00:00.000Z",
+          "valor": 0.34888
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-08-03T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-07-01T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-06-01T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-05-04T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-04-01T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-03-06T03:00:00.000Z",
+          "valor": 0.358980582524
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-03-02T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-02-02T03:00:00.000Z",
+          "valor": 0.018182
+        },
+        {
+          "tipo": "JCP",
+          "data": "2026-01-02T03:00:00.000Z",
+          "valor": 0.01713592233
+        },
+        {
+          "tipo": "Dividendo",
+          "data": "2025-12-19T03:00:00.000Z",
+          "valor": 1.81380873786
+        },
+        {
+          "tipo": "JCP",
+          "data": "2025-12-01T03:00:00.000Z",
+          "valor": 0.01713592233
+        }
+      ]
     },
     {
       "t": "BBDC4",
@@ -568,7 +767,9 @@
         "27/11",
         "29/11"
       ],
-      "historico_disponivel": true
+      "historico_disponivel": true,
+      "logo": "https://icons.brapi.dev/icons/BBDC4.svg",
+      "pagamentos": []
     },
     {
       "t": "BBAS3",
@@ -705,7 +906,9 @@
         "27/11",
         "29/11"
       ],
-      "historico_disponivel": true
+      "historico_disponivel": true,
+      "logo": "https://icons.brapi.dev/icons/BBAS3.svg",
+      "pagamentos": []
     },
     {
       "t": "WEGE3",
@@ -842,7 +1045,9 @@
         "27/11",
         "29/11"
       ],
-      "historico_disponivel": true
+      "historico_disponivel": true,
+      "logo": "https://icons.brapi.dev/icons/WEGE3.svg",
+      "pagamentos": []
     },
     {
       "t": "ABEV3",
@@ -979,7 +1184,9 @@
         "27/11",
         "29/11"
       ],
-      "historico_disponivel": true
+      "historico_disponivel": true,
+      "logo": "https://icons.brapi.dev/icons/ABEV3.svg",
+      "pagamentos": []
     },
     {
       "t": "MGLU3",
@@ -1116,7 +1323,9 @@
         "27/11",
         "29/11"
       ],
-      "historico_disponivel": true
+      "historico_disponivel": true,
+      "logo": "https://icons.brapi.dev/icons/MGLU3.svg",
+      "pagamentos": []
     },
     {
       "t": "RENT3",
@@ -1253,7 +1462,9 @@
         "27/11",
         "29/11"
       ],
-      "historico_disponivel": true
+      "historico_disponivel": true,
+      "logo": "https://icons.brapi.dev/icons/RENT3.svg",
+      "pagamentos": []
     },
     {
       "t": "SUZB3",
@@ -1390,9 +1601,12 @@
         "27/11",
         "29/11"
       ],
-      "historico_disponivel": true
+      "historico_disponivel": true,
+      "logo": "https://icons.brapi.dev/icons/SUZB3.svg",
+      "pagamentos": []
     }
   ],
+  "cripto": [],
   "ranking": {
     "dia": {
       "melhores": [
@@ -1531,7 +1745,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/MGLU3.svg",
+          "pagamentos": []
         },
         {
           "t": "RENT3",
@@ -1668,7 +1884,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/RENT3.svg",
+          "pagamentos": []
         },
         {
           "t": "BBAS3",
@@ -1805,7 +2023,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/BBAS3.svg",
+          "pagamentos": []
         },
         {
           "t": "BBDC4",
@@ -1942,7 +2162,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/BBDC4.svg",
+          "pagamentos": []
         },
         {
           "t": "ITUB4",
@@ -2079,7 +2301,100 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/ITUB4.svg",
+          "pagamentos": [
+            {
+              "tipo": "JCP",
+              "data": "2027-01-04T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-12-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-11-03T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-10-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-09-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-08-28T03:00:00.000Z",
+              "valor": 0.36188
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-08-28T03:00:00.000Z",
+              "valor": 0.34888
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-08-03T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-07-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-06-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-05-04T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-04-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-03-06T03:00:00.000Z",
+              "valor": 0.358980582524
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-03-02T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-02-02T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-01-02T03:00:00.000Z",
+              "valor": 0.01713592233
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2025-12-19T03:00:00.000Z",
+              "valor": 1.81380873786
+            },
+            {
+              "tipo": "JCP",
+              "data": "2025-12-01T03:00:00.000Z",
+              "valor": 0.01713592233
+            }
+          ]
         }
       ],
       "piores": [
@@ -2218,7 +2533,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/SUZB3.svg",
+          "pagamentos": []
         },
         {
           "t": "WEGE3",
@@ -2355,7 +2672,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/WEGE3.svg",
+          "pagamentos": []
         },
         {
           "t": "VALE3",
@@ -2492,7 +2811,35 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/VALE3.svg",
+          "pagamentos": [
+            {
+              "tipo": "JCP",
+              "data": "2026-09-02T03:00:00.000Z",
+              "valor": 1.568705805
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-09-02T03:00:00.000Z",
+              "valor": 0.462016093
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-03-04T03:00:00.000Z",
+              "valor": 0.768133538
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-03-04T03:00:00.000Z",
+              "valor": 1.569535033
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-01-07T03:00:00.000Z",
+              "valor": 1.244102486
+            }
+          ]
         },
         {
           "t": "PETR4",
@@ -2629,7 +2976,85 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/PETR4.svg",
+          "pagamentos": [
+            {
+              "tipo": "Dividendo",
+              "data": "2026-12-23T03:00:00.000Z",
+              "valor": 1.21035949
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-12-21T03:00:00.000Z",
+              "valor": 0.20250435
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-12-21T03:00:00.000Z",
+              "valor": 0.47156696
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-11-23T03:00:00.000Z",
+              "valor": 0.67407131
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-09-21T03:00:00.000Z",
+              "valor": 0.35048636
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-08-20T03:00:00.000Z",
+              "valor": 0.35048636
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-06-22T03:00:00.000Z",
+              "valor": 0.31311454
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-06-22T03:00:00.000Z",
+              "valor": 0.02038398
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-05-20T03:00:00.000Z",
+              "valor": 0.31311454
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-05-20T03:00:00.000Z",
+              "valor": 0.01649003
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-03-20T03:00:00.000Z",
+              "valor": 0.17518233
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-03-20T03:00:00.000Z",
+              "valor": 0.29642144
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-02-20T03:00:00.000Z",
+              "valor": 0.47160378
+            },
+            {
+              "tipo": "JCP",
+              "data": "2025-12-22T03:00:00.000Z",
+              "valor": 0.13504029
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2025-12-22T03:00:00.000Z",
+              "valor": 0.20092175
+            }
+          ]
         },
         {
           "t": "ABEV3",
@@ -2766,7 +3191,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/ABEV3.svg",
+          "pagamentos": []
         }
       ]
     },
@@ -2907,7 +3334,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/MGLU3.svg",
+          "pagamentos": []
         },
         {
           "t": "SUZB3",
@@ -3044,7 +3473,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/SUZB3.svg",
+          "pagamentos": []
         },
         {
           "t": "ABEV3",
@@ -3181,7 +3612,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/ABEV3.svg",
+          "pagamentos": []
         },
         {
           "t": "ITUB4",
@@ -3318,7 +3751,100 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/ITUB4.svg",
+          "pagamentos": [
+            {
+              "tipo": "JCP",
+              "data": "2027-01-04T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-12-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-11-03T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-10-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-09-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-08-28T03:00:00.000Z",
+              "valor": 0.36188
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-08-28T03:00:00.000Z",
+              "valor": 0.34888
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-08-03T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-07-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-06-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-05-04T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-04-01T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-03-06T03:00:00.000Z",
+              "valor": 0.358980582524
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-03-02T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-02-02T03:00:00.000Z",
+              "valor": 0.018182
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-01-02T03:00:00.000Z",
+              "valor": 0.01713592233
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2025-12-19T03:00:00.000Z",
+              "valor": 1.81380873786
+            },
+            {
+              "tipo": "JCP",
+              "data": "2025-12-01T03:00:00.000Z",
+              "valor": 0.01713592233
+            }
+          ]
         },
         {
           "t": "WEGE3",
@@ -3455,7 +3981,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/WEGE3.svg",
+          "pagamentos": []
         }
       ],
       "piores": [
@@ -3594,7 +4122,35 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/VALE3.svg",
+          "pagamentos": [
+            {
+              "tipo": "JCP",
+              "data": "2026-09-02T03:00:00.000Z",
+              "valor": 1.568705805
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-09-02T03:00:00.000Z",
+              "valor": 0.462016093
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-03-04T03:00:00.000Z",
+              "valor": 0.768133538
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-03-04T03:00:00.000Z",
+              "valor": 1.569535033
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-01-07T03:00:00.000Z",
+              "valor": 1.244102486
+            }
+          ]
         },
         {
           "t": "BBAS3",
@@ -3731,7 +4287,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/BBAS3.svg",
+          "pagamentos": []
         },
         {
           "t": "BBDC4",
@@ -3868,7 +4426,9 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/BBDC4.svg",
+          "pagamentos": []
         },
         {
           "t": "PETR4",
@@ -4005,7 +4565,85 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/PETR4.svg",
+          "pagamentos": [
+            {
+              "tipo": "Dividendo",
+              "data": "2026-12-23T03:00:00.000Z",
+              "valor": 1.21035949
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-12-21T03:00:00.000Z",
+              "valor": 0.20250435
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-12-21T03:00:00.000Z",
+              "valor": 0.47156696
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-11-23T03:00:00.000Z",
+              "valor": 0.67407131
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-09-21T03:00:00.000Z",
+              "valor": 0.35048636
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-08-20T03:00:00.000Z",
+              "valor": 0.35048636
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-06-22T03:00:00.000Z",
+              "valor": 0.31311454
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-06-22T03:00:00.000Z",
+              "valor": 0.02038398
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-05-20T03:00:00.000Z",
+              "valor": 0.31311454
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-05-20T03:00:00.000Z",
+              "valor": 0.01649003
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-03-20T03:00:00.000Z",
+              "valor": 0.17518233
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2026-03-20T03:00:00.000Z",
+              "valor": 0.29642144
+            },
+            {
+              "tipo": "JCP",
+              "data": "2026-02-20T03:00:00.000Z",
+              "valor": 0.47160378
+            },
+            {
+              "tipo": "JCP",
+              "data": "2025-12-22T03:00:00.000Z",
+              "valor": 0.13504029
+            },
+            {
+              "tipo": "Dividendo",
+              "data": "2025-12-22T03:00:00.000Z",
+              "valor": 0.20092175
+            }
+          ]
         },
         {
           "t": "RENT3",
@@ -4142,11 +4780,13 @@
             "27/11",
             "29/11"
           ],
-          "historico_disponivel": true
+          "historico_disponivel": true,
+          "logo": "https://icons.brapi.dev/icons/RENT3.svg",
+          "pagamentos": []
         }
       ]
     }
   },
-  "relatorio": "- Maior alta do dia: MGLU3 (+9.74%). Maior baixa: SUZB3 (-5.27%).\n- Melhor desempenho nos últimos 3 meses: MGLU3 (+120.17%).\n- Pior desempenho nos últimos 3 meses: VALE3 (-26.54%).\n- Dólar PTAX: R$ 5.543, variação de -4.60% no período.\n- Conteúdo educativo, não é recomendação de investimento.",
+  "relatorio": "- Maior alta do dia: MGLU3 (+9,74%). Maior baixa: SUZB3 (-5,27%).\n- Em 3 meses: melhor MGLU3 (+120,17%), pior VALE3 (-26,54%).\n- Dólar PTAX: R$ 5,54, variação de -4,60% no período.\n- Conteúdo educativo, não é recomendação de investimento.",
   "fonte_relatorio": "regras"
 }

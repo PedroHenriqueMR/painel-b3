@@ -1,5 +1,5 @@
 {
-  "atualizado": "2027-01-01T20:47:18.142414+00:00",
+  "atualizado": "2027-01-02T01:55:11.853063+00:00",
   "periodo_acoes": "3mo",
   "usd": {
     "labels": [
@@ -149,7 +149,7 @@
         "28/12",
         "29/12",
         "30/12",
-        "01/01"
+        "02/01"
       ],
       "historico_disponivel": true,
       "logo": "https://icons.brapi.dev/icons/PETR4.svg",
@@ -363,7 +363,7 @@
         "28/12",
         "29/12",
         "30/12",
-        "01/01"
+        "02/01"
       ],
       "historico_disponivel": true,
       "logo": "https://icons.brapi.dev/icons/VALE3.svg",
@@ -522,7 +522,7 @@
         "28/12",
         "29/12",
         "30/12",
-        "01/01"
+        "02/01"
       ],
       "historico_disponivel": true,
       "logo": "https://icons.brapi.dev/icons/ITUB4.svg",
@@ -796,7 +796,7 @@
         "28/12",
         "29/12",
         "30/12",
-        "01/01"
+        "02/01"
       ],
       "historico_disponivel": true,
       "logo": "https://icons.brapi.dev/icons/BBDC4.svg",
@@ -929,7 +929,7 @@
         "28/12",
         "29/12",
         "30/12",
-        "01/01"
+        "02/01"
       ],
       "historico_disponivel": true,
       "logo": "https://icons.brapi.dev/icons/BBAS3.svg",
@@ -1062,7 +1062,7 @@
         "28/12",
         "29/12",
         "30/12",
-        "01/01"
+        "02/01"
       ],
       "historico_disponivel": true,
       "logo": "https://icons.brapi.dev/icons/WEGE3.svg",
@@ -1195,7 +1195,7 @@
         "28/12",
         "29/12",
         "30/12",
-        "01/01"
+        "02/01"
       ],
       "historico_disponivel": true,
       "logo": "https://icons.brapi.dev/icons/ABEV3.svg",
@@ -1328,7 +1328,7 @@
         "28/12",
         "29/12",
         "30/12",
-        "01/01"
+        "02/01"
       ],
       "historico_disponivel": true,
       "logo": "https://icons.brapi.dev/icons/MGLU3.svg",
@@ -1461,7 +1461,7 @@
         "28/12",
         "29/12",
         "30/12",
-        "01/01"
+        "02/01"
       ],
       "historico_disponivel": true,
       "logo": "https://icons.brapi.dev/icons/RENT3.svg",
@@ -1594,7 +1594,7 @@
         "28/12",
         "29/12",
         "30/12",
-        "01/01"
+        "02/01"
       ],
       "historico_disponivel": true,
       "logo": "https://icons.brapi.dev/icons/SUZB3.svg",
@@ -2703,7 +2703,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/MGLU3.svg",
@@ -2836,7 +2836,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/SUZB3.svg",
@@ -2969,7 +2969,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/ITUB4.svg",
@@ -3243,7 +3243,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/ABEV3.svg",
@@ -3376,7 +3376,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/WEGE3.svg",
@@ -3511,7 +3511,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/VALE3.svg",
@@ -3670,7 +3670,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/PETR4.svg",
@@ -3884,7 +3884,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/BBAS3.svg",
@@ -4017,7 +4017,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/RENT3.svg",
@@ -4150,7 +4150,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/BBDC4.svg",
@@ -4287,7 +4287,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/SUZB3.svg",
@@ -4420,7 +4420,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/WEGE3.svg",
@@ -4553,7 +4553,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/ABEV3.svg",
@@ -4686,7 +4686,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/MGLU3.svg",
@@ -4819,7 +4819,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/ITUB4.svg",
@@ -5095,7 +5095,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/RENT3.svg",
@@ -5228,7 +5228,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/BBAS3.svg",
@@ -5361,7 +5361,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/BBDC4.svg",
@@ -5494,7 +5494,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/PETR4.svg",
@@ -5708,7 +5708,7 @@
             "28/12",
             "29/12",
             "30/12",
-            "01/01"
+            "02/01"
           ],
           "historico_disponivel": true,
           "logo": "https://icons.brapi.dev/icons/VALE3.svg",
